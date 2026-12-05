@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahmid Cynha</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="wordmark tclogo" role="img" aria-label="Tahmid Cynha"><img src="img/wordmark-base.png" alt=""><i style="-webkit-mask-image:url(img/wordmark-acc.png);mask-image:url(img/wordmark-acc.png)"></i></span>
+      <span class="markimg tclogo" role="img" aria-label="TC"><img src="img/mark-base.png" alt=""><i style="-webkit-mask-image:url(img/mark-acc.png);mask-image:url(img/mark-acc.png)"></i></span>
+      <small class="brand-sub">Motion Toolkit</small>
+    </div>
+    <nav class="menu" id="menu">
+      <button data-page="fav"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>Starred</span></button>
+      <button data-page="text" class="on"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13"/></svg><span>Text</span></button>
+      <button data-page="looks"><svg viewBox="0 0 24 24"><path d="M4 18 18 4"/><path d="M14 4h4v4"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Gradient Looks</span></button>
+      <button data-page="numbers"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg><span>Numbers</span></button>
+      <button data-page="icons"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 13l3 3 5-7"/></svg><span>Icons</span></button>
+      <button data-page="keys"><svg viewBox="0 0 24 24"><path d="M12 3 16 7 12 11 8 7z"/><path d="M12 13 16 17 12 21 8 17z"/><path d="M3 7h3M18 7h3M3 17h3M18 17h3"/></svg><span>Keyframes</span></button>
+      <button data-page="fx"><svg viewBox="0 0 24 24"><path d="M4 17c3-1 5-6 8-6s2 5 5 5 3-3 3-3"/><path d="M15 4l1.2 2.6L19 7l-2.2 1.8.6 2.8L15 10l-2.4 1.6.6-2.8L11 7l2.8-.4z"/></svg><span>Hand-drawn &amp; FX</span></button>
+      <button data-page="ui"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8M7 9h6M7 13h10"/></svg><span>UI &amp; Overlays</span></button>
+      <button data-page="cards"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h4"/></svg><span>Cards &amp; End</span></button>
+      <button data-page="finish"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span>Sound &amp; Finish</span></button>
+      <button data-page="tools"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3"/><path d="M17 4v9a5 5 0 0 1-5 5H4"/></svg><span>Tools</span></button>
+      <button data-page="kits"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg><span>Clients</span></button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <label class="client">
+        <span class="dots" id="kitDots"></span>
+        <select id="kitSelect" aria-label="Active client"></select>
+      </label>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="search" placeholder="Search… (Ctrl/⌘ K)" autocomplete="off" spellcheck="false"></label>
+      <button class="iconbtn" id="uiColorBtn" title="Panel colour"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.4-1.2-1.8-1.2-3 0-1 .8-1.8 2-1.8H17a4 4 0 0 0 4-4C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg></button>
+      <button class="iconbtn" id="pvToggle" title="Live previews"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <span class="mode" id="mode"></span>
+    </header>
+
+    <section class="page" id="page-fav">
+      <div class="card">
+        <div class="card-h"><b>Recent</b><span class="hr"><small>last 10</small><button class="btn ghost small" id="recentClear">Clear</button></span></div>
+        <div id="recentList" class="recent"></div>
+      </div>
+      <div id="favForms" class="stack"></div>
+    </section>
+    <section class="page on" id="page-text">
+      <div class="seg" id="textSeg"></div>
+      <div id="textForms" class="stack"></div>
+    </section>
+
+    <section class="page" id="page-looks">
+      <div class="card">
+        <div class="card-h"><b>Gradient looks</b><small>use them in any text preset</small></div>
+        <div class="looks" id="lookList"></div>
+        <div class="row3">
+          <button class="btn ghost" id="lookNew">New</button>
+          <button class="btn ghost" id="lookDup">Duplicate</button>
+          <button class="btn ghost danger" id="lookDel">Delete</button>
+        </div>
+      </div>
+      <div class="card" id="lookEditor"></div>
+    </section>
+
+    <section class="page" id="page-numbers"><div id="numberForms" class="stack"></div></section>
+
+    <section class="page" id="page-icons">
+      <div class="card">
+        <div class="card-h"><b>Icons</b><small id="iconPicked">house</small></div>
+        <div class="seg small" id="iconTabs"><button data-tab="builtin" class="on">Built-in</button><button data-tab="mine">My icons</button></div>
+        <div class="icons" id="iconGrid"></div>
+        <div class="row3" id="myIconTools" hidden>
+          <button class="btn ghost" id="iconEdit">Edit</button>
+          <button class="btn ghost" id="iconRename">Rename</button>
+          <button class="btn ghost danger" id="iconDel">Delete</button>
+        </div>
+      </div>
+      <div id="iconForms" class="stack"></div>
+      <div class="card" id="iconImport">
+        <div class="card-h"><b id="importTitle">Add your own icon</b><small>Flaticon, Iconify, Figma, Illustrator</small></div>
+        <p class="hint">Copy an icon as <b>SVG</b> (Flaticon: Download &rsaquo; SVG, or “Copy SVG”; Figma: Copy as SVG) and paste the code below. A PNG copied to the clipboard also works.</p>
+        <label class="f wide"><span>Icon name</span><input type="text" id="svgName" placeholder="e.g. handshake"></label>
+        <label class="f wide"><span>SVG code</span><textarea id="svgCode" rows="5" spellcheck="false" placeholder="&lt;svg ...&gt;...&lt;/svg&gt;"></textarea></label>
+        <div class="svgprev" id="svgPrev"></div>
+        <div class="row3">
+          <button class="btn ghost" id="svgPaste">Paste clipboard</button>
+          <button class="btn ghost" id="svgFiles">Import files…</button>
+          <button class="btn" id="svgSave">Add to My icons</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><b>Client icon folder</b><small>PNG, SVG, AI, PSD</small></div>
+        <div class="row2">
+          <button class="btn ghost" id="pickFolder">Choose folder</button>
+          <button class="btn ghost" id="refreshFolder">Refresh</button>
+        </div>
+        <p class="hint" id="folderPath">No folder chosen.</p>
+        <div class="files" id="folderGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-keys"><div id="keyForms" class="stack"></div></section>
+    <section class="page" id="page-fx">
+      <div class="seg" id="fxSeg"></div>
+      <div class="card" id="doodlePick" hidden>
+        <div class="card-h"><b>Doodles</b><small id="doodlePicked">Underline</small></div>
+        <div class="icons" id="doodleGrid"></div>
+      </div>
+      <div id="fxForms" class="stack"></div>
+    </section>
+    <section class="page" id="page-ui">
+      <div class="seg" id="uiSeg"></div>
+      <div id="uiForms" class="stack"></div>
+    </section>
+    <section class="page" id="page-cards"><div id="cardForms" class="stack"></div></section>
+    <section class="page" id="page-finish"><div id="finishForms" class="stack"></div></section>
+    <section class="page" id="page-tools"><div id="toolForms" class="stack"></div></section>
+
+    <section class="page" id="page-kits">
+      <div class="card">
+        <div class="card-h"><b>Clients</b><small>each client is one brand kit</small></div>
+        <div class="kits" id="kitList"></div>
+        <div class="row3">
+          <button class="btn ghost" id="kitNew">New</button>
+          <button class="btn ghost" id="kitDup">Duplicate</button>
+          <button class="btn ghost danger" id="kitDel">Delete</button>
+        </div>
+      </div>
+      <div class="card" id="kitEditor"></div>
+      <div class="card">
+        <div class="card-h"><b>Share with the team</b><small>clients, looks, my icons, my presets</small></div>
+        <div class="row3">
+          <button class="btn ghost" id="kitExport">Export .json</button>
+          <button class="btn ghost" id="kitImport">Import .json</button>
+          <button class="btn ghost" id="kitReset">Reset all</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="toast" id="toast" role="status" aria-live="polite"></footer>
+  </main>
+</div>
+<datalist id="fontList"></datalist>
+<script src="js/dropdown.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/svg.js"></script>
+<script src="js/doodles.js"></script>
+<script src="js/update-config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
