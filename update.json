@@ -1,0 +1,375 @@
+{
+ "version": "2.5.1",
+ "notes": "Deep glow, client pictures, panel colour picker, SFX play/pause, auto-update",
+ "restart": false,
+ "files": {
+  "index.html": {
+   "sha1": "e82c3b79925dd6a26e1dbc35e2004cc38d13cc84",
+   "size": 9374
+  },
+  "CSXS/manifest.xml": {
+   "sha1": "63d8e6466e437be8de72fa78b70c61efdaa33af3",
+   "size": 1647
+  },
+  "jsx/host.jsx": {
+   "sha1": "9a08412320075e67d0182932ef3080252cb2e33a",
+   "size": 150086
+  },
+  "css/style.css": {
+   "sha1": "a487427ef9025e2e1e98b2ff0d7eb0ca369e989e",
+   "size": 34640
+  },
+  "js/svg.js": {
+   "sha1": "f9775c1ea766bdaa6072d640e2b2bcfa29d859e2",
+   "size": 16341
+  },
+  "js/icons.js": {
+   "sha1": "7e75d6dff0158e53cc455efc95160751bbcd4b84",
+   "size": 7097
+  },
+  "js/main.js": {
+   "sha1": "28d78b4e57bbe955f2b5214d8effa2b4af634c38",
+   "size": 146896
+  },
+  "js/doodles.js": {
+   "sha1": "f709354021190e59540179773fb6568b421e0a57",
+   "size": 3288
+  },
+  "js/update-config.js": {
+   "sha1": "a46b7def0b8f68380ecaf7989294d541f28afd9b",
+   "size": 195
+  },
+  "js/dropdown.js": {
+   "sha1": "056265f0b15a680b2a7ef7852b3ec2f853542302",
+   "size": 6084
+  },
+  "js/fx.js": {
+   "sha1": "1b143f26beb24f76a55bff3816395c777b39e8e8",
+   "size": 2732
+  },
+  "img/wordmark.png": {
+   "sha1": "82eaa5159f1a8cded34564992b5571523c34ae27",
+   "size": 21711
+  },
+  "img/mark.png": {
+   "sha1": "629eb40818378f014cdcfeaa059e9e4bacf549b2",
+   "size": 10545
+  },
+  "img/wordmark-acc.png": {
+   "sha1": "88a3c5d2ff8dd16ee0410ab96b51ecceea62393c",
+   "size": 5032
+  },
+  "img/wordmark-base.png": {
+   "sha1": "3e76242adcf3c12f60434df92330c5f169aad995",
+   "size": 20383
+  },
+  "img/mark-acc.png": {
+   "sha1": "4c115277c7869d2c67a1ed86a1c497fdcdf6de4b",
+   "size": 1542
+  },
+  "img/mark-base.png": {
+   "sha1": "7491e816711a408d82c9c6e2a07c6831d1f9e0d4",
+   "size": 10352
+  },
+  "fonts/Poppins-Regular.ttf": {
+   "sha1": "01d319c533f62ea29f03b5df8adfd4d93d2d2a38",
+   "size": 158192
+  },
+  "fonts/Poppins-Medium.ttf": {
+   "sha1": "af7058373acbcf383dd114b8f9bbfb9faafd79eb",
+   "size": 156480
+  },
+  "fonts/Poppins-SemiBold.ttf": {
+   "sha1": "20b39c8b480c946b084d6aa09f12bf10b2ec5aa6",
+   "size": 155192
+  },
+  "fonts/Poppins-Bold.ttf": {
+   "sha1": "b9b65c039a1f10a5cb5e0726c6e7e18e98a8e517",
+   "size": 153900
+  },
+  "sfx/pop.wav": {
+   "sha1": "10a092beb0d01f3a0b2da86ea5fa2b73dee26a1e",
+   "size": 99880
+  },
+  "sfx/boom.wav": {
+   "sha1": "f178d011d7335e67fc79f5f047b030739c35cce5",
+   "size": 768118
+  },
+  "sfx/click.wav": {
+   "sha1": "07f138bf9fc49198dfabbc0269c1b18216a96489",
+   "size": 15650
+  },
+  "sfx/keyboard.wav": {
+   "sha1": "9fb34d7f060378e898b5fffcfff617485109c214",
+   "size": 222494
+  },
+  "sfx/whoosh.wav": {
+   "sha1": "db1cf62800421cc002a8984e940458860c226fe1",
+   "size": 146998
+  },
+  "sfx/swoosh.wav": {
+   "sha1": "f135db4df2ff73b28f4e0648fcb9e676b1e2c104",
+   "size": 155830
+  },
+  "sfx/check.wav": {
+   "sha1": "48f54fefb5a2554584f251f847d46c9bb9cd8087",
+   "size": 85130
+  },
+  "sfx/ding.wav": {
+   "sha1": "0c86745d2c7dfee8563840a01a870557e8c8be5d",
+   "size": 80532
+  },
+  "sfx/camera.wav": {
+   "sha1": "35aa8dce4d15d8d97148fa969e76b9d3a4c79940",
+   "size": 124442
+  },
+  "sfx/riser.wav": {
+   "sha1": "7dcff5411b416916fbcc1b77e085b1bd42df8add",
+   "size": 360990
+  },
+  "sfx/impact.wav": {
+   "sha1": "a4e46e53c851c80c48a55624ecd1f62f97a7d207",
+   "size": 497406
+  },
+  "sfx/coin.wav": {
+   "sha1": "67d9e2e13371cdeed0eba17e566281f9c521b046",
+   "size": 240044
+  },
+  "sfx/typing.wav": {
+   "sha1": "827f4c6987641e795643cf90f528d4566828cfb8",
+   "size": 422478
+  },
+  "sfx/fastwhoosh.wav": {
+   "sha1": "868a79fcc3ab343a9baa2573e26449d42b1f2e31",
+   "size": 50036
+  },
+  "sfx/glitch.wav": {
+   "sha1": "f0d126e9d77d7a1cfc4def14c237756ccdfb4cd2",
+   "size": 218734
+  },
+  "sfx/slice.wav": {
+   "sha1": "4807206ab2516ecf9ef720479d65ab6b23b959c2",
+   "size": 249722
+  },
+  "sfx/highlight.wav": {
+   "sha1": "ca5f4a33e9d79b90569bf8104ba5d9ee4af45d32",
+   "size": 154634
+  },
+  "sfx/bubble.wav": {
+   "sha1": "36829cc3819b44a42993e919655c61744d5c766d",
+   "size": 93708
+  },
+  "sfx/notification.wav": {
+   "sha1": "73f2256126dc3398686248e0165a82273ef2a559",
+   "size": 175010
+  },
+  "sfx/paper.wav": {
+   "sha1": "92d5a7a72f064be799c069342b8b094889ecddd8",
+   "size": 88098
+  },
+  "sfx/magicswoosh.wav": {
+   "sha1": "99c502403b69cd30dd91e8c7c9979700680dfb8b",
+   "size": 223792
+  },
+  "sfx/swipe.wav": {
+   "sha1": "58d7b494c5865b12a39d465b3d7e33fb8fdb52eb",
+   "size": 83202
+  },
+  "sfx/punch.wav": {
+   "sha1": "941ec7eb8844886130d8ffdceb1891532ba0f73c",
+   "size": 113284
+  },
+  "sfx/riser2.wav": {
+   "sha1": "4afce7edeb37b1cb4f339ccfa17997208c2c3388",
+   "size": 379442
+  },
+  "sfx/snap.wav": {
+   "sha1": "4c5e833819b3bc18d8bec41d6a5a35dd72eb1562",
+   "size": 47222
+  },
+  "sfx/rewind.wav": {
+   "sha1": "b1893576a47026950d37909db9346ebe8d0a882b",
+   "size": 270068
+  },
+  "sfx/softpop.wav": {
+   "sha1": "73d78124876234bb428dd2bd4633908958b6806e",
+   "size": 48178
+  },
+  "sfx/sparkle.wav": {
+   "sha1": "e96061cbe246b4bd2c2ca1841899ef94a609825b",
+   "size": 231274
+  },
+  "sfx/reverseboom.wav": {
+   "sha1": "24a0d2e2efdb0a2ae4636ec81a43207e9867494a",
+   "size": 514068
+  },
+  "sfx/switch.wav": {
+   "sha1": "139fa47b74d6d95313e21ce5aca067b90ef805d2",
+   "size": 192078
+  },
+  "sfx/flashback.wav": {
+   "sha1": "0cc967fbefa2cce58532b63edf093c7b023b0cac",
+   "size": 411578
+  },
+  "sfx/whip.wav": {
+   "sha1": "99f3ec64bb46266145138e38dd1b1527a35e0a56",
+   "size": 192118
+  },
+  "sfx/vineboom.wav": {
+   "sha1": "4eeb677f936b59e942f2ab1c32247faf331280b6",
+   "size": 221928
+  },
+  "sfx/zoom.wav": {
+   "sha1": "88b28c21786540c3806e934476a64634fc8f843e",
+   "size": 417178
+  },
+  "sfx/cinemaboom.wav": {
+   "sha1": "d04b12b5a4fca1a4a3bd73821d3acd753f4ce63b",
+   "size": 768092
+  },
+  "sfx/trailerboom.wav": {
+   "sha1": "586da163647a5d4876a469d0600412321c293352",
+   "size": 768092
+  },
+  "sfx/bassdrop.wav": {
+   "sha1": "efd7d1ca5bf0722fbc8dd6c212e13e0533d668b5",
+   "size": 698006
+  },
+  "sfx/revealer.wav": {
+   "sha1": "b09a6a33181f878c38755737caf0f7e07d589c4a",
+   "size": 768078
+  },
+  "sfx/brightpop.wav": {
+   "sha1": "97ada1e893c7d1968e3033e18e0e1470746af058",
+   "size": 145858
+  },
+  "sfx/surprisepop.wav": {
+   "sha1": "d3a60a878aa9eb888f145857a36fd09755326ca1",
+   "size": 224648
+  },
+  "sfx/chat.wav": {
+   "sha1": "e6ecb31058f4d541157226205355b8a1a0fa00e6",
+   "size": 30878
+  },
+  "sfx/swipeding.wav": {
+   "sha1": "f2c07da8c3537ee2e9df3b0ea54199e8e8d0a817",
+   "size": 370762
+  },
+  "sfx/shutter.wav": {
+   "sha1": "113170190db4db6056f072358f9322b84015e9c8",
+   "size": 114322
+  },
+  "sfx/kaching.wav": {
+   "sha1": "84bba76109aa0c78f45212a0d00ae995fe1e591e",
+   "size": 433078
+  },
+  "sfx/success.wav": {
+   "sha1": "ca085303219fcc070fa126f360bf207052b30c54",
+   "size": 359574
+  },
+  "sfx/correct.wav": {
+   "sha1": "858ff8f8a7600e75b742098e355ed8363ab48a36",
+   "size": 155706
+  },
+  "sfx/wrong.wav": {
+   "sha1": "1794222111172c8b23c67fcbd3b8d90ea50fe720",
+   "size": 245526
+  },
+  "sfx/tada.wav": {
+   "sha1": "6559e00e999c6ebe408eb99e3bfe626f029016f4",
+   "size": 237178
+  },
+  "sfx/levelup.wav": {
+   "sha1": "adc9bb7a65ab1717d7b1d3cc6ca4ebb4bc7834d8",
+   "size": 296258
+  },
+  "sfx/magic.wav": {
+   "sha1": "7701a0f724a4c6f7a22b04da8b68b8b91023ea6d",
+   "size": 262802
+  },
+  "sfx/shine.wav": {
+   "sha1": "f05c38e548232f6c19fa4792b5d0712e8c15e48f",
+   "size": 538066
+  },
+  "sfx/scratch.wav": {
+   "sha1": "433c7b3712e70ee965149f1a546fd4eceedee4c8",
+   "size": 116964
+  },
+  "sfx/bruh.wav": {
+   "sha1": "849c140504da426040c50e981969d9bc638a4994",
+   "size": 85978
+  },
+  "sfx/badumtss.wav": {
+   "sha1": "765d7c3c56ed1a995d656921265c86789d01800f",
+   "size": 358340
+  },
+  "sfx/animewow.wav": {
+   "sha1": "9f9bf2f040c9cafb129133b527c8c66edf5876cd",
+   "size": 695130
+  },
+  "sfx/crickets.wav": {
+   "sha1": "250c0bd469ea7b5fc8531eaae4ffbd43dc31daef",
+   "size": 768104
+  },
+  "sfx/gasp.wav": {
+   "sha1": "bfa2787371503b0eedf2dcc3b13a6d5e31c9f402",
+   "size": 248786
+  },
+  "sfx/cheer.wav": {
+   "sha1": "15d3b53063362b153ad427cdfd0dd134588a3449",
+   "size": 768122
+  },
+  "sfx/drumroll.wav": {
+   "sha1": "cfaa3cab3931367c251ccda86e2ce4563192a0b5",
+   "size": 859052
+  },
+  "sfx/heartbeat.wav": {
+   "sha1": "3e014a85fc4e9935ef8e17013e7d345b6a4612ba",
+   "size": 813182
+  },
+  "sfx/marker.wav": {
+   "sha1": "b3b32e7a1f116fd431c069cad13e2b68b73276f0",
+   "size": 340042
+  },
+  "sfx/pageturn.wav": {
+   "sha1": "0f25691ef681e62f116d98c91e97e7b3a305c6c4",
+   "size": 105744
+  },
+  "sfx/clock.wav": {
+   "sha1": "6ae8d459afe744a01e6b95a65e380586af057a8a",
+   "size": 576078
+  },
+  "sfx/countdown.wav": {
+   "sha1": "4b518c638c718edfa11988c968b8770091ba6af2",
+   "size": 175938
+  },
+  "sfx/popsmall.wav": {
+   "sha1": "c8d4232e0e65f83357ca06eb28333d54f741c91d",
+   "size": 33550
+  },
+  "sfx/popui.wav": {
+   "sha1": "1fc62bae506ac80a101fb6936634ec2e6f57a589",
+   "size": 19594
+  },
+  "sfx/popjug.wav": {
+   "sha1": "ab953d7e536d034cb570dd8be71cfd87cf3178ac",
+   "size": 92534
+  },
+  "sfx/popcartoon.wav": {
+   "sha1": "27666989a96a140aab48a4aad70a29c12855a997",
+   "size": 40858
+  },
+  "sfx/popmouth.wav": {
+   "sha1": "503829e1d27895e9d9cae6b9595fdf34e604bda8",
+   "size": 10832
+  },
+  "sfx/popbubble.wav": {
+   "sha1": "c621c724e436ba8acfb68304c793b1c25302c078",
+   "size": 28766
+  },
+  "sfx/popsynth.wav": {
+   "sha1": "eac877a5e2f26bc3d0d4c228cea72fed25aad3a5",
+   "size": 24158
+  }
+ }
+}
