@@ -1,6 +1,6 @@
 {
- "version": "2.5.1",
- "notes": "Deep glow, client pictures, panel colour picker, SFX play/pause, auto-update",
+ "version": "2.5.2",
+ "notes": "Auto captions: word-by-word and glow stack styles, Liquid glass, 35 new sound effects, Deep glow fix",
  "restart": false,
  "files": {
   "index.html": {
@@ -8,12 +8,12 @@
    "size": 9374
   },
   "CSXS/manifest.xml": {
-   "sha1": "63d8e6466e437be8de72fa78b70c61efdaa33af3",
+   "sha1": "98d46dfbe8bf39369af2682309667c1711e139fe",
    "size": 1647
   },
   "jsx/host.jsx": {
-   "sha1": "9a08412320075e67d0182932ef3080252cb2e33a",
-   "size": 150086
+   "sha1": "a30283f6dc826be8c4fedcb217155ebabdfbead6",
+   "size": 159792
   },
   "css/style.css": {
    "sha1": "a487427ef9025e2e1e98b2ff0d7eb0ca369e989e",
@@ -28,8 +28,8 @@
    "size": 7097
   },
   "js/main.js": {
-   "sha1": "28d78b4e57bbe955f2b5214d8effa2b4af634c38",
-   "size": 146896
+   "sha1": "6201e99a8ef17e7720a03e63d4fe568c166efde4",
+   "size": 150097
   },
   "js/doodles.js": {
    "sha1": "f709354021190e59540179773fb6568b421e0a57",
@@ -370,6 +370,146 @@
   "sfx/popsynth.wav": {
    "sha1": "eac877a5e2f26bc3d0d4c228cea72fed25aad3a5",
    "size": 24158
+  },
+  "sfx/boing.wav": {
+   "sha1": "196119133191030c17b6b580f89f18981ccdc40f",
+   "size": 36952
+  },
+  "sfx/bonk.wav": {
+   "sha1": "966309c2289f8bf7b067ba63af0f0ea04273220c",
+   "size": 65734
+  },
+  "sfx/anvil.wav": {
+   "sha1": "787898a327bfca101c09158d5d40ac3f3ec67e2a",
+   "size": 136748
+  },
+  "sfx/awkward.wav": {
+   "sha1": "fc69c0e955aeb41eb26d1dd9dbca224b83f8ce74",
+   "size": 266968
+  },
+  "sfx/cartoonhit.wav": {
+   "sha1": "cfea7cc272de5cfebdc7e2ff6f5b6ac0862387da",
+   "size": 43326
+  },
+  "sfx/cartoonlaugh.wav": {
+   "sha1": "f69f4d89c8af2412d542e3c5d797760809629e4c",
+   "size": 309720
+  },
+  "sfx/audiencelaugh.wav": {
+   "sha1": "b2f2864e6279fba6df4f6ef7da143c8e533920f9",
+   "size": 864140
+  },
+  "sfx/sadtrombone.wav": {
+   "sha1": "1cfdac06eece94f1c4e51afbcfb91360fc301b68",
+   "size": 636466
+  },
+  "sfx/rizz.wav": {
+   "sha1": "6b4aa216f161a9a07ab01e0514467622be1f88b6",
+   "size": 294014
+  },
+  "sfx/wow.wav": {
+   "sha1": "4fcb9c726199709bba2ee176d80cfed9fec887a7",
+   "size": 173446
+  },
+  "sfx/spring.wav": {
+   "sha1": "0b67e146c8388df1a801a92e2c6a48451ac320cc",
+   "size": 222668
+  },
+  "sfx/applause.wav": {
+   "sha1": "a76e9fd016841fae86a4417d3f379c74c880ffbc",
+   "size": 675332
+  },
+  "sfx/slam.wav": {
+   "sha1": "0187d9ec51fba03724822c36137614b81b5b493a",
+   "size": 672104
+  },
+  "sfx/futureboom.wav": {
+   "sha1": "780b1d6735f100a270ac744801d85d0d842eb88c",
+   "size": 768078
+  },
+  "sfx/bellimpact.wav": {
+   "sha1": "b14841eba3fe809c1537388f34474038d3653fe1",
+   "size": 556858
+  },
+  "sfx/cymbal.wav": {
+   "sha1": "bb0716ba48a05ca78f7b8bce2c817dbdfc94734d",
+   "size": 313638
+  },
+  "sfx/thunder.wav": {
+   "sha1": "6b24ca9043feb39e49b85cd91df749f725cb8293",
+   "size": 768116
+  },
+  "sfx/transriser.wav": {
+   "sha1": "bd28920750db058efd85204209522af86ea59425",
+   "size": 574574
+  },
+  "sfx/drumwhoosh.wav": {
+   "sha1": "a171b5d029d280312cae0a684850659307c47b7a",
+   "size": 480078
+  },
+  "sfx/deepwhoosh.wav": {
+   "sha1": "4defe1c788ed3d2898c8319b8c7f58c33a205813",
+   "size": 480122
+  },
+  "sfx/bubbletrans.wav": {
+   "sha1": "be1486fbb6a123f367af7df368cc46a926b54394",
+   "size": 65636
+  },
+  "sfx/laserpass.wav": {
+   "sha1": "ba3f7e16f00a3dfbe5abb120fe5c4cab02562ab1",
+   "size": 166458
+  },
+  "sfx/belltrans.wav": {
+   "sha1": "05d8ef14f7da3f4e13a59fe35cc0c3bab101c310",
+   "size": 291220
+  },
+  "sfx/revtrans.wav": {
+   "sha1": "b8f9cb802b787f43cf2a7f87e478758aca684115",
+   "size": 99302
+  },
+  "sfx/glitch2.wav": {
+   "sha1": "9785ba7137facf78ddb27360c3cf81069c5647e7",
+   "size": 35646
+  },
+  "sfx/zap.wav": {
+   "sha1": "7748b94834d1911b6418648515057f13d8bb227e",
+   "size": 49270
+  },
+  "sfx/error.wav": {
+   "sha1": "c97cc4c1950d5bcb20268f18655893172999df59",
+   "size": 84910
+  },
+  "sfx/data.wav": {
+   "sha1": "de36f6c2bde64a7096646b2616d6bfe9757e1e96",
+   "size": 414138
+  },
+  "sfx/scanner.wav": {
+   "sha1": "743402bbc1350f968dcbe5b8107874f75368eb66",
+   "size": 509564
+  },
+  "sfx/mouseclick.wav": {
+   "sha1": "604ea29b43bbf78e275292b06d574a88bb1bd04b",
+   "size": 38210
+  },
+  "sfx/phonetap.wav": {
+   "sha1": "fd62f5733675934834caa55ba11e3533a63a76b7",
+   "size": 5686
+  },
+  "sfx/slate.wav": {
+   "sha1": "76503160af8578c27f6f6bb3eb2c4490a43b5036",
+   "size": 7348
+  },
+  "sfx/idea.wav": {
+   "sha1": "08e105ff5ce331c13561c326428c8f339b3d607b",
+   "size": 276388
+  },
+  "sfx/twinkle.wav": {
+   "sha1": "1ea1063b86505734d5926656d090fb641b417cf1",
+   "size": 314234
+  },
+  "sfx/coin8bit.wav": {
+   "sha1": "07f856a10c098a0ef26081e0bfa8ea7ea690041a",
+   "size": 39460
   }
  }
 }
