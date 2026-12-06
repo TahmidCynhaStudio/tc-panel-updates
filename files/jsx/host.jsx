@@ -1220,12 +1220,155 @@ var TC = (function () {
         f.encoding = "UTF-8"; f.open("r"); var s = f.read(); f.close();
         return s;
     };
+
+    /* ---------- Liquid glass: frosted, slightly magnified panel with a bright rim ---------- */
+    function setMatte(A, M) {
+        try { A.setTrackMatte(M, TrackMatteType.ALPHA); return; } catch (e) {}
+        M.moveBefore(A); A.trackMatteType = TrackMatteType.ALPHA;
+    }
+    T.liquidGlass = function (p) {
+        var c = comp(), k = p.kit, sel = c.selectedLayers || [], t0 = c.time, dur = num(p.dur, 3), W = c.width, H = c.height;
+        var shape = p.shape || "pill", w, h, cx, cy, tgt = null, made = [], i;
+        if (p.attach && sel.length) {
+            tgt = sel[0]; var tt = Math.max(c.time, tgt.inPoint), rr = compRect(tgt, tt), pad = num(p.pad, 30);
+            w = rr.w + pad * 2; h = rr.h + pad * 1.2; cx = rr.x; cy = rr.y; t0 = tgt.inPoint; dur = tgt.outPoint - tgt.inPoint;
+        } else {
+            w = W * num(p.w, 70) / 100; h = H * num(p.h, 9) / 100; cx = W * num(p.x, 50) / 100; cy = H * num(p.y, 50) / 100;
+        }
+        if (shape === "circle") { w = h = Math.max(w, h); }
+        var round = shape === "card" ? num(p.round, 48) : Math.min(w, h) / 2;
+        function panel(name) { // a shape layer with the glass outline, centred on (cx, cy)
+            var S = shapeLayer(c, name), g = group(S, "Glass");
+            addRect(g, [w, h], [0, 0], round);
+            S.transform.position.setValue([cx, cy]); setSpan(S, t0, dur); made.push(S);
+            return { S: S, g: g };
+        }
+        // control null: move / scale the whole glass from here
+        var N = c.layers.addNull(); tag(N, "Glass Control"); N.transform.position.setValue([cx, cy]); setSpan(N, t0, dur);
+        try { N.transform.anchorPoint.setValue([50, 50]); } catch (e0) {}
+        // 1 soft shadow under the glass
+        var sh = null;
+        if (p.shadow !== false) {
+            sh = panel("Glass Shadow"); fill(sh.g, "#000000", 100); sh.S.transform.opacity.setValue(28);
+            sh.S.transform.position.setValue([cx, cy + h * 0.12]);
+            try { fx(sh.S, "ADBE Gaussian Blur 2", "TC Soft").property("ADBE Gaussian Blur 2-0001").setValue(Math.max(20, h * 0.35)); } catch (e1) {}
+        }
+        // 2 blur + lens on everything below, limited to the glass shape
+        var A = adjLayer(c, "Glass Blur", t0, dur); made.push(A);
+        var bl = fx(A, "ADBE Box Blur2", "TC Glass Blur"), blurAmt = num(p.blur, 40);
+        bl.property("ADBE Box Blur2-0001").setValue(blurAmt);
+        try { bl.property("ADBE Box Blur2-0002").setValue(3); bl.property("ADBE Box Blur2-0004").setValue(true); } catch (e2) {}
+        if (num(p.refraction, 35) > 0) {
+            try {
+                var bu = fx(A, "ADBE Bulge", "TC Glass Lens");
+                bu.property(1).setValue(w * 0.62); bu.property(2).setValue(h * 0.62);
+                bu.property(3).expression = 'var n=thisComp.layer("' + N.name + '");n.toComp(n.anchorPoint)';
+                bu.property(4).setValue(num(p.refraction, 35) / 100 * 1.2);
+            } catch (e3) {}
+        }
+        try { var bc = fx(A, "ADBE Brightness & Contrast 2", "TC Glass Light"); bc.property(1).setValue(num(p.light, 10)); } catch (e4) {}
+        try { var vb = fx(A, "ADBE Vibrance", "TC Glass Colour"); vb.property(1).setValue(25); } catch (e5) {}
+        var M = panel("Glass Matte"); fill(M.g, "#FFFFFF", 100);
+        setMatte(A, M.S);
+        try { M.S.enabled = false; } catch (eM) {}
+        // 3 tint
+        var ti = panel("Glass Tint"); fill(ti.g, p.tint || "#FFFFFF", num(p.tintOpacity, 12));
+        // 4 sheen: light from the top, fading down (added on top, black adds nothing)
+        var sn = null;
+        if (p.sheen !== false) {
+            sn = panel("Glass Sheen"); fill(sn.g, "#FFFFFF", 100); gradient(sn.S, "#FFFFFF", "#000000", 90);
+            sn.S.blendingMode = BlendingMode.ADD; sn.S.transform.opacity.setValue(22);
+        }
+        // 5 rim: thin bright edge, brightest top-left
+        var rm = null;
+        if (p.rim !== false) {
+            rm = panel("Glass Rim"); stroke(rm.g, "#FFFFFF", Math.max(1.5, Math.min(w, h) * 0.02));
+            gradient(rm.S, "#FFFFFF", "#3A3A3A", 45, "#FFFFFF");
+            rm.S.blendingMode = BlendingMode.ADD; rm.S.transform.opacity.setValue(85);
+        }
+        // optional label
+        var L = null;
+        if (!tgt && trim(String(p.text || ""))) {
+            L = makeText(c, upper(p.text, p.caps), { font: p.font || k.fontBody, size: num(p.textSize, Math.round(h * 0.38)), color: p.textColor || "#FFFFFF" });
+            tag(L, "Glass Text"); setSpan(L, t0, dur); liveAnchor(L); L.transform.position.setValue([cx, cy]); made.push(L);
+        }
+        // everything rides on the control null (the blur layer stays full-frame; its lens follows the null)
+        for (i = 0; i < made.length; i++) { if (made[i] !== A) { made[i].parent = N; } }
+        if (tgt) {
+            var order = [sh && sh.S, A, M.S, ti.S, sn && sn.S, rm && rm.S, N];
+            for (i = 0; i < order.length; i++) { if (order[i]) { order[i].moveAfter(tgt); } }
+        }
+        // animation
+        var sp = num(p.speed, 0.4), an = p.anim || "pop";
+        if (an === "pop") {
+            keys(N.transform.scale, [t0, t0 + sp], [[60, 60, 100], [100, 100, 100]], 85);
+            N.transform.scale.expression = "var t=time-inPoint,k=Math.exp(-t*9)*Math.sin(t*22)*12;value+[k,k,0]";
+        }
+        if (an === "pop" || an === "fade") { keys(bl.property("ADBE Box Blur2-0001"), [t0, t0 + sp], [0, blurAmt], 60); }
+        if (an === "fade" || an === "pop") {
+            var fades = [sh && sh.S, ti.S, sn && sn.S, rm && rm.S, L], f, ov;
+            for (i = 0; i < fades.length; i++) { f = fades[i]; if (!f) { continue; } ov = f.transform.opacity.value; keys(f.transform.opacity, [t0, t0 + sp * 0.7], [0, ov], 50); }
+        }
+        if (p.out && p.out !== "none") {
+            var t1 = t0 + dur;
+            keys(bl.property("ADBE Box Blur2-0001"), [t1 - 0.3, t1], [blurAmt, 0], 60);
+            var outs = [sh && sh.S, ti.S, sn && sn.S, rm && rm.S, L];
+            for (i = 0; i < outs.length; i++) { f = outs[i]; if (f) { ov = f.transform.opacity.valueAtTime(t1 - 0.31, false); keys(f.transform.opacity, [t1 - 0.3, t1], [ov, 0], 50); } }
+            if (p.out === "pop") { keys(N.transform.scale, [t1 - 0.3, t1], [[100, 100, 100], [70, 70, 100]], 60); }
+        }
+        return "Liquid glass added" + (tgt ? " behind \u201C" + tgt.name + "\u201D" : "") + " (move / scale it with \u201CTC | Glass Control\u201D)";
+    };
+
+    /* SRT caption styles */
+    function capClean(t) { return trim(String(t).replace(/\*/g, "")); }
+    // split each cue into word groups; time is shared by word length so long words stay longer
+    function wordCues(cues, grp) {
+        var out = [], i, w, j, tot, acc, s0, part, len;
+        for (i = 0; i < cues.length; i++) {
+            w = capClean(cues[i].t).split(/\s+/); tot = 0;
+            for (j = 0; j < w.length; j++) { tot += w[j].length + 2; }
+            acc = 0;
+            for (j = 0; j < w.length; j += grp) {
+                part = w.slice(j, j + grp); len = 0;
+                for (var m = 0; m < part.length; m++) { len += part[m].length + 2; }
+                s0 = cues[i].s + (cues[i].e - cues[i].s) * acc / tot; acc += len;
+                out.push({ s: s0, e: cues[i].s + (cues[i].e - cues[i].s) * acc / tot, t: part.join(" ") });
+            }
+        }
+        return out;
+    }
+    // "*word" marks the big word, else the longest word is big; words before go above, after go below
+    function stackLines(t) {
+        var w = trim(String(t)).split(/\s+/), bi = -1, i, best = -1, L;
+        for (i = 0; i < w.length; i++) { if (w[i].charAt(0) === "*") { bi = i; break; } }
+        if (bi < 0) { for (i = 0; i < w.length; i++) { L = w[i].replace(/[^0-9A-Za-z\u00C0-\uFFFF\u00A3$%]/g, "").length; if (L > best) { best = L; bi = i; } } }
+        var lines = [];
+        if (bi > 0) { lines.push(capClean(w.slice(0, bi).join(" "))); }
+        lines.push("*" + capClean(w[bi]));
+        if (bi < w.length - 1) { lines.push(capClean(w.slice(bi + 1).join(" "))); }
+        return lines.join("\n");
+    }
     T.srtCaptions = function (p) {
         var c = comp(), k = p.kit, r = parseCues(p.text, Math.round(num(p.maxWords, 0)), num(p.wps, 2.5)), cues = r.cues, i, L, B, d, arr = [], base;
         if (!cues.length) { throw new Error("Paste SRT text or a transcript first (or click Load .srt file)."); }
         base = (!r.timed || p.fromPlayhead) ? c.time : 0;
         var font = p.font || k.fontBody, size = num(p.size, 64), y = num(p.y, 72) / 100, speed = num(p.speed, 0.25);
-        var last = base + cues[cues.length - 1].e;
+        var last = base + cues[cues.length - 1].e, style = p.style || "plain";
+        if (style === "glow") {
+            if (cues.length > 150) { throw new Error(cues.length + " captions is too many for Glow stack (max 150). Raise \u201CMax words on screen\u201D or split the SRT."); }
+            var made = 0, gp, dd;
+            for (i = 0; i < cues.length; i++) {
+                dd = cues[i].e - cues[i].s;
+                gp = { kit: k, text: stackLines(cues[i].t), t0: base + cues[i].s, dur: dd, size: Math.round(size * 1.6), ratio: 38,
+                    gap: Math.min(0.12, dd / 6), x: 50, y: num(p.y, 72), color: k.primary, smallColor: color(p, "text"), caps: p.caps,
+                    lookData: p.lookData, autoGlow: !p.lookData, bigAnim: p.anim === "none" ? "fade" : (p.anim === "pop" ? "pop" : "blur"),
+                    smallAnim: "words", speed: Math.min(speed, dd / 3), out: "none", shadow: p.shadow };
+                T.glowStack(gp); made += gp.made || 0;
+            }
+            return cues.length + " glow-stack caption(s) added (" + made + " layers)" + (last > c.duration ? " \u2014 note: captions run past the end of the comp" : "");
+        }
+        if (style === "word") { cues = wordCues(cues, Math.max(1, Math.round(num(p.group, 1)))); if (!p.anim || p.anim === "none") { p.anim = "pop"; } speed = Math.min(speed, 0.12); }
+        for (i = 0; i < cues.length; i++) { cues[i].t = capClean(cues[i].t); }
         if (p.mode === "layers") {
             if (cues.length > 400) { throw new Error(cues.length + " captions is too many for one layer each. Use \u201COne layer\u201D mode."); }
             for (i = 0; i < cues.length; i++) {
@@ -1261,7 +1404,8 @@ var TC = (function () {
     T.hasDeepGlow = function () { var e = findEffect(/^deep\s*glow/i); return e ? e.displayName : ""; };
     function setByName(eff, names, v) { var i; for (i = 0; i < names.length; i++) { try { var pr = eff.property(names[i]); if (pr) { pr.setValue(v); return true; } } catch (x) {} } return false; }
     T.deepGlow = function (p) {
-        var c = comp(), Ls = selectedLayers(c), made = "", i, j, L, e, g, n;
+        var c = comp(), Ls = [], made = "", i, j, L, e, g, n;
+        for (i = 0; i < c.selectedLayers.length; i++) { Ls.push(c.selectedLayers[i]); }
         if (!Ls.length) { L = adjLayer(c, "Deep Glow", 0, c.duration); Ls = [L]; made = " (on a new adjustment layer, since nothing was selected)"; }
         var radius = num(p.radius, 60), expo = num(p.exposure, 1), thr = num(p.threshold, 40), plug = p.usePlugin !== false ? findEffect(/^deep\s*glow/i) : null;
         var tint = p.tint ? rgb(p.color || "#8444F3") : null;
@@ -1499,7 +1643,7 @@ var TC = (function () {
     /* ---------- prime-style presets ---------- */
     // stacked caption: small words around one big glowing word (prefix the big line with *)
     T.glowStack = function (p) {
-        var c = comp(), k = p.kit, t0 = c.time, dur = num(p.dur, 3), S = num(p.size, 130), sm = Math.round(S * num(p.ratio, 32) / 100), gap = num(p.gap, 0.3);
+        var c = comp(), k = p.kit, t0 = p.t0 !== undefined ? num(p.t0, 0) : c.time, dur = num(p.dur, 3), S = num(p.size, 130), sm = Math.round(S * num(p.ratio, 32) / 100), gap = num(p.gap, 0.3);
         var raw = String(p.text || "If the\n*Prospects\nmeet you").replace(/\r/g, "").split("\n"), items = [], i, ln, big, L, maxW = 0, r;
         for (i = 0; i < raw.length; i++) { ln = trim(raw[i]); if (!ln) { continue; } big = ln.charAt(0) === "*"; if (big) { ln = trim(ln.substr(1)); } items.push({ t: upper(ln, big && p.caps), big: big }); }
         if (!items.length) { throw new Error("Type the lines first (start the big word with *)."); }
@@ -1527,7 +1671,7 @@ var TC = (function () {
             var ti = t0 + gap * i;
             setSpan(L, ti, Math.max(0.3, t0 + dur - ti));
             if (ln.big) {
-                if (p.lookData) { applyLook(L, p.lookData, S); }
+                if (p.lookData) { applyLook(L, p.lookData, S); } else if (p.autoGlow) { glowFx(L, S * 0.18, 1.1, 30, "TC Glow"); glowFx(L, S * 0.6, 0.5, 20, "TC Glow Wide"); }
                 if (p.shadow) { shadow(L, k); }
                 animIn(L, p.bigAnim || "blur", ti, num(p.speed, 0.35));
             } else {
@@ -1536,6 +1680,7 @@ var TC = (function () {
             }
             if (p.out && p.out !== "none") { animOut(L, p.out, L.outPoint, 0.25); }
         }
+        p.made = items.length;
         return items.length + " stacked line(s) added";
     };
 
